@@ -70,8 +70,7 @@ function do_run( systems::Vector{TaxBenefitSystem{Float64}} )::NamedTuple
     return (; summaries, headlines, graphs, html_tabs, typst_tabs, zippath, exres )
 end
 
-function __init__()
-    DataStore.use_local_data( "/mnt/data/ScotBen/artifacts-new-incomes" )
-end
+# Where the data is comes from LocalPreferences.toml, written by setup.jl
+# (or DataStore.use_local_data). DataStore.data_status() shows what's in use.
 
 end

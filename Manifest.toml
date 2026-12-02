@@ -2,7 +2,7 @@
 
 julia_version = "1.13.4"
 manifest_format = "2.1"
-project_hash = "48c909e0c4528b9a68033fd94704771a785f5d48"
+project_hash = "06eba6de318a2cef8fbe97cb8e102a40d7786338"
 
 [[deps.ADTypes]]
 deps = ["PrecompileTools"]
@@ -1841,7 +1841,9 @@ version = "0.3.3"
 
 [[deps.MicroVisualisations]]
 deps = ["ArgCheck", "BudgetConstraints", "CSV", "CairoMakie", "Colors", "DataFrames", "DataStructures", "Dates", "Documenter", "Format", "FreqTables", "HypertextLiteral", "Makie", "Markdown", "Observables", "PovertyAndInequalityMeasures", "Preferences", "PrettyTables", "Random", "ScottishTaxBenefitModel", "StatsBase", "Typstry", "UUIDs", "ZipArchives", "ZipFile"]
-path = "/home/graham_s/julia/vw/MicroVisualisations"
+git-tree-sha1 = "c39fe262345e62267b159109e7c7d7f0c4d22197"
+repo-rev = "main"
+repo-url = "https://github.com/grahamstark/MicroVisualisations.jl"
 uuid = "917c7318-673f-4690-bceb-ddd865398252"
 version = "1.0.0-DEV"
 
@@ -2607,7 +2609,9 @@ version = "1.6.2"
 
 [[deps.ScottishTaxBenefitModel]]
 deps = ["ArgCheck", "ArtifactUtils", "Artifacts", "BenchmarkTools", "BudgetConstraints", "CSV", "CategoricalArrays", "Chairmarks", "ChunkSplitters", "CodecZlib", "Colors", "DataFrames", "DataScienceTraits", "DataStructures", "Dates", "Distributions", "Documenter", "Downloads", "FixedSizeArrays", "Format", "FreqTables", "FromFile", "GLM", "HttpCommon", "Infiltrator", "IterableTables", "IteratorInterfaceExtensions", "JLD2", "JSON", "JSON3", "LazyArtifacts", "LinearAlgebra", "Logging", "LoggingExtras", "MarkdownTables", "Measures", "ModelParameters", "Observables", "OrderedCollections", "Parameters", "Pkg", "PovertyAndInequalityMeasures", "Preferences", "PrettyTables", "Printf", "ProgressLogging", "Random", "Reexport", "RegressionTables", "Roots", "SHA", "StatFiles", "StaticArrays", "Statistics", "StatsBase", "StatsModels", "StructTypes", "SummaryTables", "SurveyDataWeighting", "TOML", "TableTraits", "Tables", "Tar", "TimeSeries", "UUIDs", "XLSX"]
-path = "../ScottishTaxBenefitModel"
+git-tree-sha1 = "79e950924f3f33bd72e7ebbc6b030f40bc102a7e"
+repo-rev = "claude-dev"
+repo-url = "https://github.com/grahamstark/ScottishTaxBenefitModel.jl"
 uuid = "a734f2ee-4b7f-478f-84ca-797081d39f6e"
 version = "0.1.7"
 
