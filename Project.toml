@@ -1,0 +1,37 @@
+name = "FES"
+uuid = "ffb02491-035b-4955-9d0d-0482f4eb0b1d"
+version = "1.0.0-DEV"
+authors = ["Graham Stark"]
+
+[deps]
+InteractiveUtils = "b77e0a4c-d291-57a0-90e8-8db25a27a240"
+MicroVisualisations = "917c7318-673f-4690-bceb-ddd865398252"
+Observables = "510215fc-4207-5dde-b226-833fc4488ee2"
+Pluto = "c3e4b0f8-55cb-11ea-2926-15256bba5781"
+PlutoUI = "7f904dfe-b85e-4ff6-b463-dae2292396a8"
+ProgressLogging = "33c8b6b6-d38a-422a-b730-caa89a2f386c"
+Reexport = "189a3867-3050-52da-a836-e630ba90ab69"
+Revise = "295af30f-e4ad-537b-8983-00126c2a3abe"
+ScottishTaxBenefitModel = "a734f2ee-4b7f-478f-84ca-797081d39f6e"
+UUIDs = "cf7118a7-6976-5b1a-9a39-7adc72f591a4"
+
+[sources]
+MicroVisualisations = {path = "/home/graham_s/julia/vw/MicroVisualisations"}
+ScottishTaxBenefitModel = {path = "../ScottishTaxBenefitModel"}
+
+[compat]
+InteractiveUtils = "1.11.0"
+Observables = "0.5.5"
+Pluto = "1.1.0"
+PlutoUI = "0.7.84"
+ProgressLogging = "0.1.6"
+Reexport = "1.2.2"
+Revise = "3.18.0"
+UUIDs = "1.11.0"
+julia = "1.13"
+
+[extras]
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["Test"]
