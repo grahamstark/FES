@@ -45,9 +45,9 @@ end
 
 observer_function = on( obs_processor, run_progress )
  
-const DEFAULT_SYS_2026 = get_default_system_for_fin_year(2026; scotland=true, autoweekly=false )
-const DEFAULT_SYS = DEFAULT_SYS_2026
-const DEFAULT_WEEKLY_PARAMS = get_default_system_for_fin_year(2026; scotland=true, autoweekly=true )
+const DEFAULT_SYS_2027 = get_default_system_for_fin_year(2027; scotland=true, autoweekly=false )
+const DEFAULT_SYS = DEFAULT_SYS_2027
+const DEFAULT_WEEKLY_PARAMS = get_default_system_for_fin_year(2027; scotland=true, autoweekly=true )
 
 function do_run( systems::Vector{TaxBenefitSystem{Float64}} )::NamedTuple
     @info "do_run entered"

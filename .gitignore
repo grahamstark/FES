@@ -1,4 +1,5 @@
 # machine-specific: where this machine's ScotBen data is (written by setup.jl)
+Manifest.toml
 LocalPreferences.toml
 # data bundles contain licensed survey data: never commit them
 *.tar.gz

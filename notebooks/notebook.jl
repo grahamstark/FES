@@ -37,10 +37,26 @@ html"""
 begin
     sys1 = deepcopy( DEFAULT_SYS )
 	sys2 = deepcopy( DEFAULT_SYS )
+    sys2.scottish_child_payment.amounts = [40.0, 29.20, 0.0]  # ESTIMATE - see Scottish file
+    # under 1 SCP
+    sys2.scottish_child_payment.maximum_ages = [0, 15, 99]
+    # messing with the new pensioner allowance
+    sys2.it.pensioner_allowance_withdrawal_rate = 0.5
+    sys2.it.pensioner_allowance = 0.0
     res = do_run([sys1,sys2])
+    # 
+    # sys2.sc
     nothing
 end
 
+
+# ╔═╡ ec3d1ee2-4368-4de1-ad92-38f0598a8b05
+begin
+	
+end
+
+# ╔═╡ b6d111be-85f2-40fd-bc13-5d1792bed773
+Show(MIME"text/html"(), res.html_tabs.overall_cost_table.data )
 
 # ╔═╡ c2f88065-f4c0-4b2d-bca2-5a6cdc93eb00
 md"#### $(res.html_tabs.costs_table.description)"
@@ -60,15 +76,17 @@ md"#### $(res.graphs.summary_graphs_v2.description)"
 # ╔═╡ 2d276656-937b-451b-a687-b49fac23a315
 res.graphs.summary_graphs_v2.data
 
-# ╔═╡ d089d077-1ad5-4c44-b5e8-e999bd344ee0
-md"#### $(res.graphs.lorenz_curve.description)"
+# ╔═╡ c6cdd031-a8f5-47c5-b1a6-a4015e27fd2c
+md"#### $(res.html_tabs.gain_lose_summary.description)"
 
+# ╔═╡ dfce85bd-e4f4-4e75-bbdf-23f3f525f4a6
+Show(MIME"text/html"(), res.html_tabs.gain_lose_summary.data )
 
-# ╔═╡ afea522a-0965-4d32-9a55-f9822367c9c6
-res.graphs.lorenz_curve.data
+# ╔═╡ 5f3e23b1-15e0-4eb8-9838-020373a7bcb0
+md"#### $(res.graphs.deciles.description)"
 
-# ╔═╡ b6d111be-85f2-40fd-bc13-5d1792bed773
-Show(MIME"text/html"(), res.html_tabs.overall_cost_table.data )
+# ╔═╡ a7aeb8a5-542f-4b0b-83d7-45f0c6840475
+res.graphs.deciles.data
 
 # ╔═╡ 74b8389f-f8c4-41a7-a33b-ca31d4e09d15
 md"#### $(res.html_tabs.poverty_transitions.description)"
@@ -76,6 +94,19 @@ md"#### $(res.html_tabs.poverty_transitions.description)"
 # ╔═╡ f7639a23-be8f-4f2e-8dd7-4a77da62a1c1
 Show(MIME"text/html"(), res.html_tabs.poverty_transitions.data )
 
+
+# ╔═╡ d089d077-1ad5-4c44-b5e8-e999bd344ee0
+md"#### $(res.graphs.lorenz_curve.description)"
+
+
+# ╔═╡ afea522a-0965-4d32-9a55-f9822367c9c6
+res.graphs.lorenz_curve.data
+
+# ╔═╡ 51bee10a-92ff-4e71-a421-cdabff76b913
+md"#### $(res.html_tabs.sfc.description)"
+
+# ╔═╡ a17b6755-8b6a-4974-a8d4-166ea0039e5a
+Show(MIME"text/html"(), res.html_tabs.sfc.data )
 
 # ╔═╡ 79b9b419-5cee-4560-bb2b-ae43ea225ea9
 md"#### $(res.graphs.taxable_graph.description)"
@@ -88,24 +119,6 @@ md"#### $(res.graphs.hbai.description)"
 
 # ╔═╡ 786a8dba-3904-4842-a4d8-b16b9a703ebd
 res.graphs.hbai.data
-
-# ╔═╡ 5f3e23b1-15e0-4eb8-9838-020373a7bcb0
-md"#### $(res.graphs.deciles.description)"
-
-# ╔═╡ a7aeb8a5-542f-4b0b-83d7-45f0c6840475
-res.graphs.deciles.data
-
-# ╔═╡ 741a3dbe-a934-40ac-be78-4c4c4429a838
-md"#### $(res.graphs.metrs.description)"
-
-# ╔═╡ eaa1fc7f-e4d3-4b36-a308-b869f40a8037
-res.graphs.metrs.data
-
-# ╔═╡ 42cc8c08-e2de-4a25-b0da-9ed1888a15bc
-md"#### $(res.graphs.metrs_hist.description)"
-
-# ╔═╡ 81173791-5340-48e9-8b61-d4158d6a929d
-res.graphs.metrs_hist.data
 
 # ╔═╡ 3352e273-0015-458f-a55b-0169e49e16cb
 md"#### $(res.graphs.metrs2.description)"
@@ -137,18 +150,6 @@ md"#### $(res.html_tabs.children_gl.description)"
 # ╔═╡ 380a9395-49fc-4423-a6a7-bee915339017
 Show(MIME"text/html"(), res.html_tabs.children_gl.data )
 
-# ╔═╡ 51bee10a-92ff-4e71-a421-cdabff76b913
-md"#### $(res.html_tabs.sfc.description)"
-
-# ╔═╡ a17b6755-8b6a-4974-a8d4-166ea0039e5a
-Show(MIME"text/html"(), res.html_tabs.sfc.data )
-
-# ╔═╡ c6cdd031-a8f5-47c5-b1a6-a4015e27fd2c
-md"#### $(res.html_tabs.gain_lose_summary.description)"
-
-# ╔═╡ dfce85bd-e4f4-4e75-bbdf-23f3f525f4a6
-Show(MIME"text/html"(), res.html_tabs.gain_lose_summary.data )
-
 # ╔═╡ 9c13cdbc-e4a8-4a2b-9564-b9f8b9557bb1
 md"#### $(res.html_tabs.inequality_summary.description)"
 
@@ -173,6 +174,18 @@ md"#### $(res.html_tabs.metrs_transitions.description)"
 # ╔═╡ 178590d7-e4c4-4151-ad7b-309b112e0682
 Show(MIME"text/html"(), res.html_tabs.metrs_transitions.data )
 
+# ╔═╡ 741a3dbe-a934-40ac-be78-4c4c4429a838
+md"#### $(res.graphs.metrs.description)"
+
+# ╔═╡ eaa1fc7f-e4d3-4b36-a308-b869f40a8037
+res.graphs.metrs.data
+
+# ╔═╡ 42cc8c08-e2de-4a25-b0da-9ed1888a15bc
+md"#### $(res.graphs.metrs_hist.description)"
+
+# ╔═╡ 81173791-5340-48e9-8b61-d4158d6a929d
+res.graphs.metrs_hist.data
+
 # ╔═╡ 128a5223-6561-4093-8a7f-53d3cb0c24dc
 md"#### $(res.html_tabs.metrs_table.description)"
 
@@ -191,11 +204,15 @@ md"#### $(res.html_tabs.detailed_costs.description)"
 # ╔═╡ c9532929-a1bb-4f1f-a415-3cdb5b4e981d
 Show(MIME"text/html"(), res.html_tabs.detailed_costs.data )
 
+# ╔═╡ 9401108a-e90d-45df-ad7b-40254d92f8d3
+settings = Settings()
+
 # ╔═╡ Cell order:
 # ╟─ba8690ba-8bd2-43ce-ae62-8f79e8c643be
 # ╟─89c3b284-7df8-49f6-af68-f0d373f0bd82
 # ╟─19f716fc-edb9-11f1-b14b-c77c4d6780f2
 # ╠═879bedee-b227-4d68-809c-d5bae9acad54
+# ╠═ec3d1ee2-4368-4de1-ad92-38f0598a8b05
 # ╟─b6d111be-85f2-40fd-bc13-5d1792bed773
 # ╟─c2f88065-f4c0-4b2d-bca2-5a6cdc93eb00
 # ╟─a3b9b697-840d-484b-be31-61da330a0fdd
@@ -245,3 +262,4 @@ Show(MIME"text/html"(), res.html_tabs.detailed_costs.data )
 # ╠═ce3b073f-3fe2-4f19-9295-6ad1acd2b734
 # ╟─1fc3dea4-1620-419e-9371-15d29db5a1b2
 # ╟─c9532929-a1bb-4f1f-a415-3cdb5b4e981d
+# ╠═9401108a-e90d-45df-ad7b-40254d92f8d3
