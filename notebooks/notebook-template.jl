@@ -17,7 +17,6 @@ end
 # ╔═╡ 879bedee-b227-4d68-809c-d5bae9acad54
 # ╠═╡ show_logs = false
 begin
-    using .Definitions
     sys1 = deepcopy( DEFAULT_SYS )
 	sys2 = deepcopy( DEFAULT_SYS )
     # turn off the U1 SCP change
