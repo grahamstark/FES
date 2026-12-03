@@ -10,6 +10,8 @@ using UUIDs
 @reexport using ScottishTaxBenefitModel
 @reexport using .STBParameters
 @reexport using .RunSettings
+@reexport using .Incomes
+@reexport using .Definitions
 
 using MicroVisualisations
 
@@ -23,6 +25,7 @@ using .Runner
 using .RunSettings
 using .SFCBehavioural
 using .STBOutput
+
 
 import MicroVisualisations as mv
 

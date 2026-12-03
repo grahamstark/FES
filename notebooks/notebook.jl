@@ -37,11 +37,13 @@ html"""
 begin
     sys1 = deepcopy( DEFAULT_SYS )
 	sys2 = deepcopy( DEFAULT_SYS )
-    sys2.scottish_child_payment.amounts = [40.0, 29.20, 0.0]  # ESTIMATE - see Scottish file
+    # turn off the U1 change
+    sys2.scottish_child_payment.amounts = [29.20, 0.0]  # ESTIMATE - see Scottish file
     # under 1 SCP
-    sys2.scottish_child_payment.maximum_ages = [0, 15, 99]
+    sys2.scottish_child_payment.maximum_ages = [15, 99]
+    
     # messing with the new pensioner allowance
-    sys2.it.pensioner_allowance_withdrawal_rate = 0.5
+    # sys2.it.pensioner_allowance_withdrawal_rate = 0.5
     sys2.it.pensioner_allowance = 0.0
     res = do_run([sys1,sys2])
     # 
@@ -52,7 +54,7 @@ end
 
 # ╔═╡ ec3d1ee2-4368-4de1-ad92-38f0598a8b05
 begin
-	
+	res
 end
 
 # ╔═╡ b6d111be-85f2-40fd-bc13-5d1792bed773
