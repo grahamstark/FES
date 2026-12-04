@@ -27,6 +27,7 @@ PlutoUI = "0.7.84"
 ProgressLogging = "0.1.6"
 Reexport = "1.2.2"
 Revise = "3.18.0"
+ScottishTaxBenefitModel = "0.2.0"
 UUIDs = "1.11.0"
 julia = "1.13"
 

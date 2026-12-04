@@ -1,16 +1,22 @@
-# machine-specific: where this machine's ScotBen data is (written by setup.jl)
-Manifest.toml
-LocalPreferences.toml
-# data bundles contain licensed survey data: never commit them
-*.tar.gz
-*.tar.gz.sha256
-*.tab
-*.jl.cov
+*.doc
+*.docx
+*.ini
 *.jl.*.cov
+*.jl.cov
 *.jl.mem
-.~lock*
+*.ods
+*.odt
+*.pdf
 *.swp
-# written by each model run into the working directory
-input.typ
-output.pdf
+*.xlsx
+.~lock*
+/docs/build/
+/docs/reference/
+/book/build/
+tmp/
 output/
+\#.*\#
+docs/.sass-cache/*
+.DS_Store
+
+LocalPreferences.toml
