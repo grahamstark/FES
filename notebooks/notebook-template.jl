@@ -14,6 +14,24 @@ begin
 	using FES
 end
 
+# ╔═╡ ba8690ba-8bd2-43ce-ae62-8f79e8c643be
+md"""
+
+# FES Budget Runs 2027
+
+"""
+
+# ╔═╡ 89c3b284-7df8-49f6-af68-f0d373f0bd82
+html"""
+<style>
+	.table-sm, .table {
+		background:oldlace;
+	      color:black;
+		font-family:"Arial","Gill Sans",sans-serif;
+	}
+</style>
+"""
+
 # ╔═╡ 879bedee-b227-4d68-809c-d5bae9acad54
 # ╠═╡ show_logs = false
 begin
@@ -41,24 +59,6 @@ begin
 end
 
 
-# ╔═╡ ba8690ba-8bd2-43ce-ae62-8f79e8c643be
-md"""
-
-# FES Budget Runs 2027
-
-"""
-
-# ╔═╡ 89c3b284-7df8-49f6-af68-f0d373f0bd82
-html"""
-<style>
-	.table-sm, .table {
-		background:oldlace;
-	      color:black;
-		font-family:"Arial","Gill Sans",sans-serif;
-	}
-</style>
-"""
-
 # ╔═╡ ec3d1ee2-4368-4de1-ad92-38f0598a8b05
 begin
 	res
@@ -68,7 +68,7 @@ end
 md"### All the benefits you could put in sys2.other_benefits.hep.passported_bens"
 
 # ╔═╡ 233e0034-c7bd-463f-bcef-fc21e8eebf16
-BENEFITS
+sort(string.(collect(BENEFITS)))
 
 # ╔═╡ b6d111be-85f2-40fd-bc13-5d1792bed773
 Show(MIME"text/html"(), res.html_tabs.overall_cost_table.data )
