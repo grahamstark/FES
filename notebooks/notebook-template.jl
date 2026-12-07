@@ -48,7 +48,7 @@ begin
     
     # Household Energy Payment
     sys2.other_benefits.hep.abolished = false # till this afternoon ...
-    sys2.other_benefits.hep.amount = 100.0
+    sys2.other_benefits.hep.amount = 120.0
     # England has .. Band_D
     sys2.other_benefits.hep.qualifying_ct_bands = Set([Band_A,Band_B,Band_C,Band_D,Band_E])
     # England blank
