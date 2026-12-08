@@ -47,19 +47,26 @@ function obs_processor( progress::Progress )
 end 
 
 observer_function = on( obs_processor, run_progress )
- 
+
+function make_default_settings()::Settings
+    settings = Settings()
+    settings.requested_threads = 4
+    settings.do_marginal_rates = true
+    return settings
+end
+
 const DEFAULT_SYS_2027 = get_default_system_for_fin_year(2027; scotland=true, autoweekly=false )
 const DEFAULT_SYS = DEFAULT_SYS_2027
 const DEFAULT_WEEKLY_PARAMS = get_default_system_for_fin_year(2027; scotland=true, autoweekly=true )
 
-function do_run( systems::Vector{TaxBenefitSystem{Float64}} )::NamedTuple
+function do_run( systems::Vector{TaxBenefitSystem{Float64}}; settings::Union{Nothing,Settings}=nothing )::NamedTuple
+    if isnothing( settings )
+        settings = make_default_settings()
+    end
     @info "do_run entered"
     sys = deepcopy( systems )
     weeklyise!.( sys )
-    settings = Settings()
-    settings.requested_threads = 4
-    # FIXME jam this on because of a bug in visualisations, which doesn't check if MR tables is zero length
-    settings.do_marginal_rates = true
+     # FIXME jam this on because of a bug in visualisations, which doesn't check if MR tables is zero length
     
     results = do_one_run( settings, sys, run_progress )
     exres = [] # FIXME EXAMPLES

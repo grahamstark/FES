@@ -35,6 +35,9 @@ html"""
 # ╔═╡ 879bedee-b227-4d68-809c-d5bae9acad54
 # ╠═╡ show_logs = false
 begin
+    settings = Settings()
+    settings.requested_threads=4
+    settings.do_marginal_rates = true
     sys1 = deepcopy( DEFAULT_SYS )
 	sys2 = deepcopy( DEFAULT_SYS )
     # turn off the U1 SCP change
@@ -44,19 +47,22 @@ begin
     
     # messing with the new pensioner allowance
     sys2.it.pensioner_allowance_withdrawal_rate = 0.5
-    sys2.it.pensioner_allowance = 0.0
+    sys2.it.pensioner_allowance = 220.0
     
     # Household Energy Payment
     sys2.other_benefits.hep.abolished = false # till this afternoon ...
-    sys2.other_benefits.hep.amount = 120.0
+    sys2.other_benefits.hep.amount =220.0
     # England has .. Band_D
     sys2.other_benefits.hep.qualifying_ct_bands = Set([Band_A,Band_B,Band_C,Band_D,Band_E])
     # England blank
     sys2.other_benefits.hep.passported_bens = IncomeSet([council_tax_reduction])
-    res = do_run([sys1,sys2])
+    res = do_run([sys1,sys2]; settings=settings)
 
     nothing
 end
+
+
+# ╔═╡ a5c28cae-4a05-4036-b58a-57b5170c47f8
 
 
 # ╔═╡ ec3d1ee2-4368-4de1-ad92-38f0598a8b05
@@ -136,10 +142,14 @@ md"#### $(res.graphs.hbai.description)"
 res.graphs.hbai.data
 
 # ╔═╡ 3352e273-0015-458f-a55b-0169e49e16cb
-md"#### $(res.graphs.metrs2.description)"
+if haskey( res.graphs, :metrs2)
+	md"#### $(res.graphs.metrs2.description)"
+end
 
 # ╔═╡ e8bf884b-0ca7-4032-8be9-1dd5cd01d59a
-res.graphs.metrs2.data
+if haskey( res.graphs, :metrs2)
+	res.graphs.metrs2.data
+end
 
 # ╔═╡ bac5817b-706a-4b0e-a44c-a2df9dbe04ba
 md"#### $(res.html_tabs.hhtype_gl.description)"
@@ -184,28 +194,44 @@ md"#### $(res.html_tabs.poverty_transitions.description)"
 Show(MIME"text/html"(), res.html_tabs.poverty_transitions.data )
 
 # ╔═╡ 1a5fbe2d-a97e-4a89-8558-9b978714cdd3
-md"#### $(res.html_tabs.metrs_transitions.description)"
+if haskey( res.html_tabs, :metrs_transitions )
+	md"#### $(res.html_tabs.metrs_transitions.description)"
+end
 
 # ╔═╡ 178590d7-e4c4-4151-ad7b-309b112e0682
-Show(MIME"text/html"(), res.html_tabs.metrs_transitions.data )
+if haskey( res.html_tabs, :metrs_transitions )
+	Show(MIME"text/html"(), res.html_tabs.metrs_transitions.data )
+end
 
 # ╔═╡ 741a3dbe-a934-40ac-be78-4c4c4429a838
-md"#### $(res.graphs.metrs.description)"
+if haskey( res.graphs, :metrs)
+	md"#### $(res.graphs.metrs.description)"
+end
 
 # ╔═╡ eaa1fc7f-e4d3-4b36-a308-b869f40a8037
-res.graphs.metrs.data
+if haskey( res.graphs, :metrs)
+	res.graphs.metrs.data
+end
 
 # ╔═╡ 42cc8c08-e2de-4a25-b0da-9ed1888a15bc
-md"#### $(res.graphs.metrs_hist.description)"
+if haskey( res.graphs, :metrs_hist)
+	md"#### $(res.graphs.metrs_hist.description)"
+end
 
 # ╔═╡ 81173791-5340-48e9-8b61-d4158d6a929d
-res.graphs.metrs_hist.data
+if haskey( res.graphs, :metrs_hist)
+	res.graphs.metrs_hist.data
+end
 
 # ╔═╡ 128a5223-6561-4093-8a7f-53d3cb0c24dc
-md"#### $(res.html_tabs.metrs_table.description)"
+if haskey( res.html_tabs, :metrs_table )
+	md"#### $(res.html_tabs.metrs_table.description)"
+end
 
 # ╔═╡ 814bfacb-c55b-48b3-802c-c9137a788c00
-Show(MIME"text/html"(), res.html_tabs.metrs_table.data )
+if haskey( res.html_tabs, :metrs_table)
+	Show(MIME"text/html"(), res.html_tabs.metrs_table.data )
+end
 
 # ╔═╡ 53830507-1805-43cd-8df6-f669f32006c6
 md"#### $(res.html_tabs.run_settings_summary.description)"
@@ -219,14 +245,12 @@ md"#### $(res.html_tabs.detailed_costs.description)"
 # ╔═╡ c9532929-a1bb-4f1f-a415-3cdb5b4e981d
 Show(MIME"text/html"(), res.html_tabs.detailed_costs.data )
 
-# ╔═╡ 9401108a-e90d-45df-ad7b-40254d92f8d3
-settings = Settings()
-
 # ╔═╡ Cell order:
 # ╟─ba8690ba-8bd2-43ce-ae62-8f79e8c643be
 # ╟─89c3b284-7df8-49f6-af68-f0d373f0bd82
 # ╟─19f716fc-edb9-11f1-b14b-c77c4d6780f2
 # ╠═879bedee-b227-4d68-809c-d5bae9acad54
+# ╠═a5c28cae-4a05-4036-b58a-57b5170c47f8
 # ╠═ec3d1ee2-4368-4de1-ad92-38f0598a8b05
 # ╠═ca0af847-09f0-4258-8dcd-a57c93196a55
 # ╠═233e0034-c7bd-463f-bcef-fc21e8eebf16
@@ -272,11 +296,10 @@ settings = Settings()
 # ╟─741a3dbe-a934-40ac-be78-4c4c4429a838
 # ╟─eaa1fc7f-e4d3-4b36-a308-b869f40a8037
 # ╟─42cc8c08-e2de-4a25-b0da-9ed1888a15bc
-# ╠═81173791-5340-48e9-8b61-d4158d6a929d
+# ╟─81173791-5340-48e9-8b61-d4158d6a929d
 # ╟─128a5223-6561-4093-8a7f-53d3cb0c24dc
-# ╠═814bfacb-c55b-48b3-802c-c9137a788c00
+# ╟─814bfacb-c55b-48b3-802c-c9137a788c00
 # ╟─53830507-1805-43cd-8df6-f669f32006c6
 # ╠═ce3b073f-3fe2-4f19-9295-6ad1acd2b734
 # ╟─1fc3dea4-1620-419e-9371-15d29db5a1b2
 # ╟─c9532929-a1bb-4f1f-a415-3cdb5b4e981d
-# ╠═9401108a-e90d-45df-ad7b-40254d92f8d3

@@ -2,7 +2,7 @@
 
 julia_version = "1.13.4"
 manifest_format = "2.1"
-project_hash = "489b751bb433b7f6d6a2578082cd7372db87c55c"
+project_hash = "9c416ddb3b1b956414125bf8cbb947664633aedf"
 
 [[deps.ANSIColoredPrinters]]
 git-tree-sha1 = "574baf8110975760d391c710b6341da1afa48d8c"
@@ -1584,9 +1584,9 @@ uuid = "442fdcdd-2543-5da2-b0f3-8c86c306513e"
 version = "0.3.3"
 
 [[deps.MicroVisualisations]]
-deps = ["ArgCheck", "BudgetConstraints", "CSV", "CairoMakie", "Colors", "DataFrames", "DataStructures", "Dates", "Documenter", "Format", "FreqTables", "HypertextLiteral", "Makie", "Markdown", "Observables", "Preferences", "PrettyTables", "Random", "ScottishTaxBenefitModel", "StatsBase", "Typstry", "UUIDs", "ZipArchives", "ZipFile"]
-git-tree-sha1 = "a85eeddcc8b44ace9320ebe606e055ab68882019"
-repo-rev = "main"
+deps = ["CairoMakie", "Colors", "DataFrames", "DataStructures", "Format", "Makie", "PrettyTables", "Random", "ScottishTaxBenefitModel", "StatsBase", "Typstry", "ZipFile"]
+git-tree-sha1 = "c3d96288ca85ec78ecc57a95d46a4f8a641b9e71"
+repo-rev = "claude-dev"
 repo-url = "https://github.com/grahamstark/MicroVisualisations.jl"
 uuid = "917c7318-673f-4690-bceb-ddd865398252"
 version = "1.0.0-DEV"
@@ -1907,7 +1907,7 @@ version = "1.4.3"
 
 [[deps.PovertyAndInequalityMeasures]]
 deps = ["Tables"]
-git-tree-sha1 = "8f6d79ca560287d7bcaf9f29d0a3d4048b21e6e1"
+git-tree-sha1 = "813b85b616ab6ce6f3c463a5ae6ddb9c603b2d45"
 repo-rev = "master"
 repo-url = "https://github.com/grahamstark/PovertyAndInequalityMeasures.jl"
 uuid = "582645c0-90fa-497a-98b9-936b80116c29"
@@ -2179,7 +2179,7 @@ version = "1.6.2"
 
 [[deps.ScottishTaxBenefitModel]]
 deps = ["ArgCheck", "ArtifactUtils", "Artifacts", "BenchmarkTools", "BudgetConstraints", "CSV", "CategoricalArrays", "Chairmarks", "ChunkSplitters", "CodecZlib", "Colors", "DataFrames", "DataScienceTraits", "DataStructures", "Dates", "Distributions", "Documenter", "Downloads", "FixedSizeArrays", "Format", "FreqTables", "FromFile", "GLM", "HttpCommon", "Infiltrator", "IterableTables", "IteratorInterfaceExtensions", "JLD2", "JSON", "JSON3", "LazyArtifacts", "LinearAlgebra", "Logging", "LoggingExtras", "MarkdownTables", "Measures", "ModelParameters", "Observables", "OrderedCollections", "Parameters", "Pkg", "PovertyAndInequalityMeasures", "Preferences", "PrettyTables", "Printf", "ProgressLogging", "Random", "Reexport", "RegressionTables", "Roots", "SHA", "StatFiles", "StaticArrays", "Statistics", "StatsBase", "StatsModels", "StructTypes", "SummaryTables", "SurveyDataWeighting", "TOML", "TableTraits", "Tables", "Tar", "TimeSeries", "UUIDs", "XLSX"]
-git-tree-sha1 = "4352f311e7e7783dd713d19def49d2d978f99caa"
+git-tree-sha1 = "a20e845a07c025148f3b187221c24aeab332d140"
 repo-rev = "claude-dev"
 repo-url = "https://github.com/grahamstark/ScottishTaxBenefitModel.jl"
 uuid = "a734f2ee-4b7f-478f-84ca-797081d39f6e"
